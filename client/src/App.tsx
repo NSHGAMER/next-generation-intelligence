@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
@@ -19,11 +19,13 @@ import { ContactPage } from './pages/dashboard/ContactPage';
 
 const AppRoutes: React.FC = () => {
   const location = useLocation();
+
+  // Works correctly with HashRouter
   const isDashboard = location.pathname.startsWith('/dashboard');
 
   return (
     <div className="flex flex-col min-h-screen bg-[#050811] text-slate-100 selection:bg-sky-500/30 selection:text-sky-200">
-      {/* Show Navbar on public pages; DashboardLayout renders Navbar for dashboard routes */}
+      {/* Show Navbar only on public pages */}
       {!isDashboard && <Navbar />}
 
       <main className="flex-grow">
@@ -31,7 +33,6 @@ const AppRoutes: React.FC = () => {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
 
-          {/* NESTED DASHBOARD REACT ROUTER ARCHITECTURE */}
           <Route
             path="/dashboard"
             element={
@@ -52,6 +53,7 @@ const AppRoutes: React.FC = () => {
       </main>
 
       {!isDashboard && <Footer />}
+
       <AuthModal />
       <NovaAICore />
     </div>

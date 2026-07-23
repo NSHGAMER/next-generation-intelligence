@@ -4,11 +4,16 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
+
+  // GitHub Pages repository name
+  base: '/next-generation-intelligence/',
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
   },
+
   server: {
     port: 3000,
     proxy: {

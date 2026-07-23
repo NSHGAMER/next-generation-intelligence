@@ -33,7 +33,7 @@ export const NovaAICore: React.FC = () => {
       } else if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) {
         reply = 'Greetings. All campus systems are operating at peak efficiency.';
       }
-      setMessages((prev) => [...prev, { role: 'nova', text: reply }]);
+      setMessages((prev) => [...prev, { role: 'jsr', text: reply }]);
     }, 600);
   };
 
